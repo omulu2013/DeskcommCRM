@@ -643,6 +643,57 @@ export const TEMPLATES: readonly Template[] = [
       },
     },
   },
+  // ── FORK ESCOLAS (Oxe ia) ────────────────────────────────────────────────
+  // Template da personalização para colégios. Fica no FIM do catálogo para a
+  // junção com as versões oficiais só precisar acrescentar, nunca reescrever.
+  // A ilustração do sertão e o cartão do rodapé do menu aparecem só com este
+  // template escolhido (`components/escolas/DecoracaoDoMenu.tsx`).
+  {
+    id: "sertao",
+    nome: "Sertão",
+    categoria: "Quente e acolhedor",
+    descricao:
+      "Areia clara, acento terracota e o cacto do sertão no menu: o item ativo ganha cartão claro e filete laranja. Feito para o CRM escolar Oxe ia. Interface em Inter.",
+    fonteTexto: "inter",
+    fonteTitulo: "inter",
+    forma: {
+      ...SEM_RESPIRO,
+      raios: ["6px", "8px", "12px", "16px"],
+      menuRaioItem: "10px", menuDesfoque: "0px", indicadorLargura: "3px",
+      tituloPeso: "600", tituloEspaco: "-0.01em",
+    },
+    cores: {
+      claro: {
+        fundo: "#f7f2ec", superficie: "#fdfaf6", elevada: "#f1e9df",
+        texto: "#2b2622", textoSuave: "#625950", textoSutil: "#857a70", borda: "#e7ddd1", bordaForte: "#d6c9b9",
+        acento: "#cd6a28",
+        casca: "#f7f2ec", cascaSutil: "#f7f2ec",
+        conteudo: "transparent", conteudoSombra: "none", topo: "rgb(247 242 236 / 0.9)",
+        sombras: sombras("120 84 50", 1),
+        menu: {
+          fundo: "linear-gradient(180deg, #f1e8dd 0%, #ede2d5 100%)", fundoSolido: "#efe5d9",
+          texto: "#3a332e", textoSuave: "#6b6158", borda: "rgb(122 110 99 / 0.16)",
+          // Terracota um tom abaixo do desenho (#cd6a28) no TEXTO ativo para
+          // fechar 4,5:1 sobre o cartão claro; o filete usa o tom do desenho.
+          ativoFundo: "#f8f0e7", ativoFundoSolido: "#f8f0e7", ativoTexto: "#a9521a",
+          brilho: "0 1px 3px 0 rgb(120 84 50 / 0.10)", indicador: sec("#cd6a28"),
+        },
+      },
+      escuro: {
+        fundo: "#171310", superficie: "#1f1a16", elevada: "#28221d",
+        texto: "#f3ece4", textoSuave: "#c2b6aa", textoSutil: "#9a8e82", borda: "#2f2822", bordaForte: "#3d342c",
+        acento: "#e07b3a",
+        casca: "#171310", cascaSutil: "#171310",
+        conteudo: "transparent", conteudoSombra: "none", topo: "rgb(23 19 16 / 0.85)",
+        sombras: sombras("0 0 0", 4),
+        menu: {
+          fundo: "#1c1714", fundoSolido: "#1c1714", texto: "#ede5dc", textoSuave: "#b3a698", borda: "#2a231e",
+          ativoFundo: "rgb(224 123 58 / 0.14)", ativoFundoSolido: "#33241a", ativoTexto: "#ffffff",
+          brilho: "none", indicador: sec("#e07b3a"),
+        },
+      },
+    },
+  },
 ];
 
 const POR_ID: ReadonlyMap<string, Template> = new Map(TEMPLATES.map((t) => [t.id, t]));
