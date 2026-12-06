@@ -51,7 +51,13 @@ jobs:
         run: |
           v="${ENTRADA:-${TAG#v}}"
           case "$v" in *[!A-Za-z0-9._-]*|'') echo "versão inválida: $v"; exit 1 ;; esac
+          # APP_VERSION dentro da imagem = versão OFICIAL de base (ex.: 1.138.0).
+          # O agente do host confere que essa tag oficial é ancestral do commit
+          # da imagem e reconhece a instalação como "oficial + personalização".
+          base="${v%%-*}"
+          case "$base" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "sem versão oficial de base em: $v"; exit 1 ;; esac
           echo "value=$v" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/login-action@v4
@@ -74,7 +80,7 @@ jobs:
             org.opencontainers.image.version=${{ steps.ver.outputs.value }}
             org.opencontainers.image.revision=${{ github.sha }}
           build-args: |
-            APP_VERSION=${{ steps.ver.outputs.value }}
+            APP_VERSION=${{ steps.ver.outputs.base }}
             NODE_HEAP_MB=6144
           cache-from: type=gha,scope=escolas-${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=escolas-${{ matrix.name }}
