@@ -1,8 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────
    FORK ESCOLAS (Oxe ia) — menu lateral do template "Sertão".
 
-   Toda regra exige o template escolhido (`[data-aparencia="sertao"]` no
-   marcador da organização). Sem ele, nada daqui se aplica e o menu é o oficial.
+   Toda regra de aparência exige o template escolhido (`[data-aparencia="sertao"]`
+   no marcador da organização). Sem ele, o menu é o oficial — exceto pelo aviso
+   "Nova versão", que o fork esconde sempre (última regra do arquivo).
 
    Importado por `components/shell/Sidebar.tsx` (uma linha, no topo).
    ───────────────────────────────────────────────────────────────────────── */
@@ -46,4 +47,17 @@ body:has([data-marca-org][data-aparencia="sertao"]) [data-casca="menu"] nav {
    oficial limita a 28px; o do Oxe ia tem duas linhas: nome e "CRM Escolar"). */
 body:has([data-marca-org][data-aparencia="sertao"]) [data-casca="menu"] img.object-contain:not([data-simbolo-da-marca]) {
   height: 2.6rem;
+}
+
+/* Sem o aviso "Nova versão" no rodapé do menu, em qualquer template.
+
+   Este CRM roda o FORK (imagens ghcr.io/omulu2013, tags vX-escolas.N). O aviso
+   compara com a versão OFICIAL e leva a Configurações › Atualização, cujo
+   "Atualizar agora" instala a oficial pura e tira as personalizações da escola
+   da produção. As atualizações chegam pelo fork: a oficial é juntada ao branch
+   `escolas`, ganha a tag vX-escolas.N e é instalada com `update.sh --to`.
+   A versão instalada continua no rodapé; só o link de atualizar some (no menu
+   aberto, no recolhido e na gaveta do celular). */
+[data-casca="menu"] a[href="/app/settings/atualizacao"] {
+  display: none;
 }
