@@ -691,14 +691,14 @@ export const TEMPLATES: readonly Template[] = [
   // ── FORK ESCOLAS (Oxe ia) ────────────────────────────────────────────────
   // Template da personalização para colégios. Fica no FIM do catálogo para a
   // junção com as versões oficiais só precisar acrescentar, nunca reescrever.
-  // A ilustração do sertão e o cartão do rodapé do menu aparecem só com este
-  // template escolhido (`components/escolas/DecoracaoDoMenu.tsx`).
+  // A paisagem do sertão, fundo fixo do menu lateral, aparece só com este
+  // template escolhido (`components/escolas/decoracao-do-menu.css`).
   {
     id: "sertao",
     nome: "Sertão",
     categoria: "Quente e acolhedor",
     descricao:
-      "Areia clara, acento terracota e o cacto do sertão no menu: o item ativo ganha cartão claro e filete laranja. Feito para o CRM escolar Oxe ia. Interface em Inter.",
+      "Areia clara, acento terracota e o cacto do sertão de fundo no menu: o item ativo ganha cartão claro e filete laranja. Feito para o CRM escolar Oxe ia. Interface em Inter.",
     fonteTexto: "inter",
     fonteTitulo: "inter",
     forma: {

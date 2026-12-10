@@ -12,7 +12,7 @@ import { ContadorDeCasos } from "@/components/shell/ContadorDeCasos";
 import { ContadorDaFila } from "@/components/shell/ContadorDaFila";
 import { ContadorDeTarefas } from "@/components/shell/ContadorDeTarefas";
 import { VersionFooter } from "@/components/shell/VersionFooter";
-import { DecoracaoDoMenu } from "@/components/escolas/DecoracaoDoMenu"; // fork escolas
+import "@/components/escolas/decoracao-do-menu.css"; // fork escolas: paisagem do template "Sertão"
 import { LogotipoDoProduto, SimboloDoProduto } from "@/components/branding/MarcaDoProduto";
 import { marcaEhADoProduto } from "@/lib/branding";
 import { useMarcaDaInstalacao } from "@/lib/branding/contexto";
@@ -479,7 +479,6 @@ export function SidebarContent({
           );
         })}
         <AtalhosExternos collapsed={collapsed} onNavigate={onNavigate} />
-        {!collapsed && <DecoracaoDoMenu /> /* fork escolas: só com o template "Sertão" */}
       </nav>
       <div className={cn("border-t px-2 py-1 nav-grupo", classeDoGrupo(GRUPO_NO_RODAPE))}>
         {rodape && (
